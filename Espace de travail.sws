@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?PowerDesigner signature="Workspace" version="15.1.0.2850"?>
+<!-- Veuillez ne pas modifier ce fichier -->
+
+<Workspace>
+	<Local Expanded="Yes">
+		<Model Expanded="Yes" ID="{30A67EAF-665E-4F1E-9CCE-BF077330D5DC}" Name="project sgbd" Type="{FF4B6538-9856-42CF-B9B9-304ED370CEAA}" URL="project sgbd.prj"/>
+	</Local>
+	<BrowserModule Name="Référentiel"/>
+</Workspace>

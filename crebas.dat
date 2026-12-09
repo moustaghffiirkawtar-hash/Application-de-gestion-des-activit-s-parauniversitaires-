@@ -1,0 +1,329 @@
+/*==============================================================*/
+/* Nom de SGBD :  Microsoft Access 2000                         */
+/* Date de création :  08/12/2026 15:29:48                      */
+/*==============================================================*/
+
+
+alter table ACTIVITE
+   drop constraint FK_ACTIVITE_VALIDER___VALIDATI;
+
+alter table DOCUMENT_ACTIVITE
+   drop constraint FK_DOCUMENT_JOINDRE___ACTIVITE;
+
+alter table RESERVATION_SALLE
+   drop constraint FK_RESERVAT_AVOIR_ACTIVITE;
+
+alter table RESERVATION_SALLE
+   drop constraint FK_RESERVAT_CONCERNER_SALLE;
+
+alter table mandat
+   drop constraint FK_MANDAT_FK_MANDAT_CLUB;
+
+alter table membre_mandat
+   drop constraint FK_MEMBRE_M_FK_MM_ETU_ETUDIANT;
+
+alter table membre_mandat
+   drop constraint FK_MEMBRE_M_FK_MM_FON_FONCTION;
+
+alter table membre_mandat
+   drop constraint FK_MEMBRE_M_FK_MM_MAN_MANDAT;
+
+alter table parrainage
+   drop constraint FK_PARRAINA_FK_PARR_C_CLUB;
+
+alter table parrainage
+   drop constraint FK_PARRAINA_FK_PARR_P_PARRAIN;
+
+alter table proposer
+   drop constraint FK_PROPOSER_PROPOSER_ACTIVITE;
+
+alter table proposer
+   drop constraint FK_PROPOSER_PROPOSER_CLUB;
+
+alter table reserver
+   drop constraint FK_RESERVER_RESERVER_ACTIVITE;
+
+alter table reserver
+   drop constraint FK_RESERVER_RESERVER_RESERVAT;
+
+alter table reserver
+   drop constraint FK_RESERVER_RESERVER_SALLE;
+
+drop table ACTIVITE;
+
+drop table DOCUMENT_ACTIVITE;
+
+drop table RESERVATION_SALLE;
+
+drop table SALLE;
+
+drop table VALIDATION_ACTIVITE;
+
+drop table club;
+
+drop table etudiant;
+
+drop table fonction;
+
+drop table mandat;
+
+drop table membre_mandat;
+
+drop table parrain;
+
+drop table parrainage;
+
+drop table proposer;
+
+drop table reserver;
+
+/*==============================================================*/
+/* Table : ACTIVITE                                             */
+/*==============================================================*/
+create table ACTIVITE
+(
+    id_activite_         INTEGER         not null,
+    id_validation        INTEGER         not null,
+    titre                NOTE,
+    description          NOTE,
+    date_debut           DATE,
+    date_fin             DATE,
+    budget_ou_tarif      FLOAT(8),
+    statut_global        VARCHAR(30),
+constraint PK_ACTIVITE primary key (id_activite_)
+);
+
+/*==============================================================*/
+/* Table : DOCUMENT_ACTIVITE                                    */
+/*==============================================================*/
+create table DOCUMENT_ACTIVITE
+(
+    id_doc               INTEGER         not null,
+    id_activite_         INTEGER         not null,
+    type_doc             VARCHAR(30),
+    titre_doc            NOTE,
+    fichier_ou_lien      NOTE,
+    date_ajout           DATE,
+constraint PK_DOCUMENT_ACTIVITE primary key (id_doc)
+);
+
+/*==============================================================*/
+/* Table : RESERVATION_SALLE                                    */
+/*==============================================================*/
+create table RESERVATION_SALLE
+(
+    id_reservation       INTEGER         not null,
+    id_activite_         INTEGER         not null,
+    id_salle             INTEGER         not null,
+    date_reservation     DATE,
+    heure_debut          TIME,
+    heure_fin            TIME,
+    statut_reservation   VARCHAR(20),
+constraint PK_RESERVATION_SALLE primary key (id_reservation)
+);
+
+/*==============================================================*/
+/* Table : SALLE                                                */
+/*==============================================================*/
+create table SALLE
+(
+    id_salle             INTEGER         not null,
+    nom_salle            NOTE,
+    capacite             INTEGER,
+    localisation         NOTE,
+constraint PK_SALLE primary key (id_salle)
+);
+
+/*==============================================================*/
+/* Table : VALIDATION_ACTIVITE                                  */
+/*==============================================================*/
+create table VALIDATION_ACTIVITE
+(
+    id_validation        INTEGER         not null,
+    etape                NOTE,
+    role_intervenant     VARCHAR(30),
+    decision             NOTE,
+    date_action          DATE,
+    commentaire          NOTE,
+constraint PK_VALIDATION_ACTIVITE primary key (id_validation)
+);
+
+/*==============================================================*/
+/* Table : club                                                 */
+/*==============================================================*/
+create table club
+(
+    id_club              COUNTER         not null,
+    nom_club             VARCHAR(100)    not null,
+    type_structure       VARCHAR(10)     not null,
+    description          NOTE,
+    logo                 VARCHAR(255),
+    date_creation        DATE,
+    statut               VARCHAR(15)     not null,
+constraint PK_CLUB primary key (id_club)
+);
+
+/*==============================================================*/
+/* Table : etudiant                                             */
+/*==============================================================*/
+create table etudiant
+(
+    id_etudiant          COUNTER         not null,
+    cne                  VARCHAR(20)     not null,
+    nom                  VARCHAR(50)     not null,
+    prenom               VARCHAR(50)     not null,
+    email                VARCHAR(100),
+    telephone            VARCHAR(20),
+    filiere              VARCHAR(50),
+    niveau               VARCHAR(20),
+    photo                VARCHAR(255),
+constraint PK_ETUDIANT primary key (id_etudiant)
+);
+
+/*==============================================================*/
+/* Table : fonction                                             */
+/*==============================================================*/
+create table fonction
+(
+    id_fonction          COUNTER         not null,
+    libelle              VARCHAR(50)     not null,
+    ordre_affichage      INTEGER         not null,
+    est_bureau           YESNO           not null,
+constraint PK_FONCTION primary key (id_fonction)
+);
+
+/*==============================================================*/
+/* Table : mandat                                               */
+/*==============================================================*/
+create table mandat
+(
+    id_mandat            COUNTER         not null,
+    id_club              INTEGER         not null,
+    annee_universitaire  VARCHAR(9)      not null,
+    date_debut           DATE            not null,
+    date_fin             DATE,
+    statut               VARCHAR(10)     not null,
+constraint PK_MANDAT primary key (id_mandat)
+);
+
+/*==============================================================*/
+/* Table : membre_mandat                                        */
+/*==============================================================*/
+create table membre_mandat
+(
+    id_etudiant          INTEGER         not null,
+    id_mandat            INTEGER         not null,
+    id_fonction          INTEGER         not null,
+    date_adhesion        DATE,
+constraint PK_MEMBRE_MANDAT primary key (id_etudiant, id_mandat)
+);
+
+/*==============================================================*/
+/* Table : parrain                                              */
+/*==============================================================*/
+create table parrain
+(
+    id_parrain           COUNTER         not null,
+    civilite             VARCHAR(5),
+    nom                  VARCHAR(50)     not null,
+    prenom               VARCHAR(50)     not null,
+    email                VARCHAR(100),
+    telephone            VARCHAR(20),
+    departement          VARCHAR(50),
+    photo                VARCHAR(255),
+constraint PK_PARRAIN primary key (id_parrain)
+);
+
+/*==============================================================*/
+/* Table : parrainage                                           */
+/*==============================================================*/
+create table parrainage
+(
+    id_parrain           INTEGER         not null,
+    id_club              INTEGER         not null,
+    date_debut           DATE            not null,
+    date_fin             DATE,
+constraint PK_PARRAINAGE primary key (id_parrain, id_club, date_debut)
+);
+
+/*==============================================================*/
+/* Table : proposer                                             */
+/*==============================================================*/
+create table proposer
+(
+    id_activite_         INTEGER         not null,
+    id_club              INTEGER         not null,
+constraint PK_PROPOSER primary key (id_activite_, id_club)
+);
+
+/*==============================================================*/
+/* Table : reserver                                             */
+/*==============================================================*/
+create table reserver
+(
+    id_activite_         INTEGER         not null,
+    id_salle             INTEGER         not null,
+    id_reservation       INTEGER         not null,
+constraint PK_RESERVER primary key (id_activite_, id_salle, id_reservation)
+);
+
+alter table ACTIVITE
+   add constraint FK_ACTIVITE_VALIDER___VALIDATI foreign key (id_validation)
+      references VALIDATION_ACTIVITE (id_validation);
+
+alter table DOCUMENT_ACTIVITE
+   add constraint FK_DOCUMENT_JOINDRE___ACTIVITE foreign key (id_activite_)
+      references ACTIVITE (id_activite_);
+
+alter table RESERVATION_SALLE
+   add constraint FK_RESERVAT_AVOIR_ACTIVITE foreign key (id_activite_)
+      references ACTIVITE (id_activite_);
+
+alter table RESERVATION_SALLE
+   add constraint FK_RESERVAT_CONCERNER_SALLE foreign key (id_salle)
+      references SALLE (id_salle);
+
+alter table mandat
+   add constraint FK_MANDAT_FK_MANDAT_CLUB foreign key (id_club)
+      references club (id_club);
+
+alter table membre_mandat
+   add constraint FK_MEMBRE_M_FK_MM_ETU_ETUDIANT foreign key (id_etudiant)
+      references etudiant (id_etudiant);
+
+alter table membre_mandat
+   add constraint FK_MEMBRE_M_FK_MM_FON_FONCTION foreign key (id_fonction)
+      references fonction (id_fonction);
+
+alter table membre_mandat
+   add constraint FK_MEMBRE_M_FK_MM_MAN_MANDAT foreign key (id_mandat)
+      references mandat (id_mandat);
+
+alter table parrainage
+   add constraint FK_PARRAINA_FK_PARR_C_CLUB foreign key (id_club)
+      references club (id_club);
+
+alter table parrainage
+   add constraint FK_PARRAINA_FK_PARR_P_PARRAIN foreign key (id_parrain)
+      references parrain (id_parrain);
+
+alter table proposer
+   add constraint FK_PROPOSER_PROPOSER_ACTIVITE foreign key (id_activite_)
+      references ACTIVITE (id_activite_);
+
+alter table proposer
+   add constraint FK_PROPOSER_PROPOSER_CLUB foreign key (id_club)
+      references club (id_club);
+
+alter table reserver
+   add constraint FK_RESERVER_RESERVER_ACTIVITE foreign key (id_activite_)
+      references ACTIVITE (id_activite_);
+
+alter table reserver
+   add constraint FK_RESERVER_RESERVER_RESERVAT foreign key (id_reservation)
+      references RESERVATION_SALLE (id_reservation);
+
+alter table reserver
+   add constraint FK_RESERVER_RESERVER_SALLE foreign key (id_salle)
+      references SALLE (id_salle);
+
